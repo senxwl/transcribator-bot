@@ -1,0 +1,47 @@
+server:
+  port: 8081
+
+# Конфигурация Telegram бота
+telegram:
+  bot:
+    username: ${TELEGRAM_BOT_USERNAME:your_bot_username}
+    token: ${TELEGRAM_BOT_TOKEN:your_bot_token}
+
+# Конфигурация Whisper
+whisper:
+  # Путь к whisper.cpp исполняемому файлу
+  executable-path: ${WHISPER_PATH:/opt/homebrew/Cellar/whisper-cpp/1.8.2/libexec/bin/whisper-cli}
+  # Путь к модели Whisper (будет скачана автоматически при первом запуске)
+  model-path: ${WHISPER_MODEL_PATH:/Users/daniilaliev/Documents/transcribator/models/ggml-base.bin}
+  # Временная директория для обработки файлов
+  temp-dir: ${WHISPER_TEMP_DIR:./temp}
+  # Максимальный размер файла в MB
+  max-file-size: ${WHISPER_MAX_FILE_SIZE:50}
+
+# Конфигурация Ollama
+ollama:
+  # URL локального Ollama сервера
+  base-url: ${OLLAMA_URL:http://localhost:11434}
+  # Модель для форматирования текста
+  model: ${OLLAMA_MODEL:llama3.1:8b}
+  # Таймаут запросов в секундах
+  timeout: ${OLLAMA_TIMEOUT:30}
+
+# Логирование
+logging:
+  level:
+    com.transcribator: DEBUG
+    org.telegram: INFO
+    org.springframework: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: ./logs/transcribator-bot.log
+
+# Spring конфигурация
+spring:
+  application:
+    name: telegram-transcribator-bot
+  main:
+    web-application-type: servlet

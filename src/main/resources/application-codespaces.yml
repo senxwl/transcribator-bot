@@ -1,0 +1,56 @@
+# Конфигурация для GitHub Codespaces
+server:
+  port: 8081
+
+# Конфигурация Telegram бота
+telegram:
+  bot:
+    username: ${TELEGRAM_BOT_USERNAME}
+    token: ${TELEGRAM_BOT_TOKEN}
+
+# Конфигурация Whisper для Codespaces
+whisper:
+  executable-path: /usr/local/bin/whisper-cli
+  model-path: /workspace/models/ggml-base.bin
+  temp-dir: /workspace/temp
+  max-file-size: 100
+
+# Конфигурация Ollama для Codespaces
+ollama:
+  base-url: http://localhost:11434
+  model: llama3.1:8b
+  timeout: 60
+
+# Логирование для Codespaces
+logging:
+  level:
+    com.transcribator: INFO
+    org.telegram: WARN
+    org.springframework: WARN
+    root: WARN
+  pattern:
+    console: "%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: /workspace/logs/transcribator.log
+
+# Оптимизация для Codespaces
+spring:
+  jpa:
+    open-in-view: false
+  web:
+    resources:
+      cache:
+        period: 31536000
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+# Управление памятью
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized

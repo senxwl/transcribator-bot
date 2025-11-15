@@ -1,0 +1,54 @@
+{
+  "name": "Telegram Transcribator Bot",
+  "image": "mcr.microsoft.com/devcontainers/java:17-bullseye",
+  
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "redhat.java",
+        "vscjava.vscode-maven",
+        "ms-vscode.vscode-json"
+      ],
+      "settings": {
+        "java.configuration.runtimes": [
+          {
+            "name": "JavaSE-17",
+            "path": "/usr/local/sdkman/candidates/java/current"
+          }
+        ]
+      }
+    }
+  },
+  
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  
+  "forwardPorts": [8081, 11434],
+  "portsAttributes": {
+    "8081": {
+      "label": "Transcribator Bot API",
+      "onAutoForward": "notify"
+    },
+    "11434": {
+      "label": "Ollama API",
+      "onAutoForward": "silent"
+    }
+  },
+  
+  "mounts": [
+    "source=transcribator-models,target=/workspace/models,type=volume",
+    "source=transcribator-temp,target=/workspace/temp,type=volume"
+  ],
+  
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "SPRING_PROFILES_ACTIVE": "codespaces"
+  }
+}

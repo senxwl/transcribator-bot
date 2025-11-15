@@ -1,0 +1,46 @@
+# Java
+target/
+*.jar
+*.war
+*.ear
+*.class
+*.log
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/settings.json
+.vscode/launch.json
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Temporary files
+temp/
+logs/
+*.tmp
+
+# Models (too large for git)
+models/*.bin
+models/*.gguf
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Spring Boot
+application-*.properties
+application-*.yml
+!application-codespaces.yml
+
+# Codespaces
+.devcontainer/docker-compose.yml
